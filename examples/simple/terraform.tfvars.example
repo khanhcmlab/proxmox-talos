@@ -1,4 +1,4 @@
 # Example configuration for simple VM creation
 proxmox_endpoint  = "https://your-proxmox-server:8006/api2/json"
 proxmox_api_token = "PVEAPIToken=terraform@pam!terraform-token=your-secret-here"
-proxmox_node      = "pve"
+proxmox_node      = "hp"

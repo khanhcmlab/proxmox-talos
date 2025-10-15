@@ -1,0 +1,98 @@
+---
+name: Terraform Apply
+
+'on':
+  push:
+    branches: [main]
+    paths:
+      - '**.tf'
+      - '**.tfvars'
+      - '.github/workflows/terraform-*.yml'
+  workflow_dispatch:
+
+env:
+  TF_VERSION: '1.6.2'
+
+jobs:
+  terraform-apply:
+    name: Terraform Apply
+    runs-on: ubuntu-latest
+    environment: production
+    
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Setup Terraform
+      uses: hashicorp/setup-terraform@v3
+      with:
+        terraform_version: ${{ env.TF_VERSION }}
+
+    - name: Terraform Format Check
+      id: fmt
+      run: terraform fmt -check -recursive
+
+    - name: Terraform Init
+      id: init
+      run: terraform init
+
+    - name: Terraform Validate
+      id: validate
+      run: terraform validate -no-color
+
+    - name: Terraform Plan
+      id: plan
+      run: |
+        terraform plan -no-color -input=false \
+          -var="proxmox_endpoint=${{ secrets.PROXMOX_ENDPOINT }}" \
+          -var="proxmox_api_token=${{ secrets.PROXMOX_API_TOKEN }}" \
+          -var="proxmox_node=${{ vars.PROXMOX_NODE || 'hp' }}" \
+          -out=tfplan
+      env:
+        TF_VAR_proxmox_insecure: ${{ vars.PROXMOX_INSECURE || 'true' }}
+
+    - name: Terraform Apply
+      id: apply
+      if: github.ref == 'refs/heads/main'
+      run: terraform apply -auto-approve tfplan
+
+    - name: Terraform Output
+      id: output
+      if: github.ref == 'refs/heads/main'
+      run: terraform output -json
+
+    - name: Comment Apply Result
+      uses: actions/github-script@v7
+      if: github.event_name == 'push'
+      with:
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+        script: |
+          const sha = context.sha.substring(0, 7);
+          const output = `#### Terraform Apply Results for ${sha} 🚀
+
+          **Status**: ✅ **Success**
+          
+          The infrastructure has been successfully deployed to Proxmox.
+          
+          **Applied Changes**:
+          - VM deployment completed
+          - Resources provisioned on node: hp
+          
+          *Triggered by: @${{ github.actor }}*`;
+
+          // Find the most recent commit and comment on it
+          const commits = await github.rest.repos.listCommits({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            sha: context.sha,
+            per_page: 1
+          });
+          
+          if (commits.data.length > 0) {
+            await github.rest.repos.createCommitComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              commit_sha: commits.data[0].sha,
+              body: output
+            });
+          }

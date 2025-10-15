@@ -59,7 +59,7 @@ This repository contains Terraform configurations to deploy Talos Linux virtual 
    ```hcl
    proxmox_endpoint   = "https://your-proxmox-server:8006/api2/json"
    proxmox_api_token = "PVEAPIToken=root@pam!terraform-token=your-secret-here"
-   proxmox_node             = "pve"
+   proxmox_node             = "hp"
    
    # VM configuration
    vm_name = "talos-vm-01"
@@ -82,7 +82,7 @@ This repository contains Terraform configurations to deploy Talos Linux virtual 
 |----------|-------------|---------|
 | `proxmox_endpoint` | Proxmox API endpoint | `https://proxmox.local:8006/api2/json` |
 | `proxmox_api_token` | API token with secret | `PVEAPIToken=root@pam!terraform=secret` |
-| `proxmox_node` | Target Proxmox node | `pve` |
+| `proxmox_node` | Target Proxmox node | `hp` |
 
 ### Optional Variables
 
@@ -105,7 +105,7 @@ See `variables.tf` for the complete list of configurable options.
 # Minimal configuration in terraform.tfvars
 proxmox_endpoint  = "https://proxmox.example.com:8006/api2/json"
 proxmox_api_token = "PVEAPIToken=root@pam!terraform=your-secret"
-proxmox_node      = "pve"
+proxmox_node      = "hp"
 ```
 
 ### VM with Static IP
@@ -185,13 +185,50 @@ After successful deployment, Terraform will output:
 TF_LOG=DEBUG terraform apply
 ```
 
+## CI/CD Pipeline
+
+This repository includes GitHub Actions workflows for automated Terraform operations:
+
+### Terraform Plan (Pull Requests)
+- **Trigger**: Pull requests to `main` branch
+- **Actions**: 
+  - Format checking
+  - Configuration validation
+  - Plan generation with dummy credentials
+  - Automatic PR comments with results
+
+### Terraform Apply (Main Branch)
+- **Trigger**: Pushes to `main` branch or manual dispatch
+- **Actions**:
+  - Format checking and validation
+  - Plan with production credentials
+  - Automatic apply on successful plan
+  - Deployment status notifications
+
+### Required Secrets & Variables
+
+Configure these in your repository settings:
+
+**Secrets** (Repository → Settings → Secrets and variables → Actions):
+```
+PROXMOX_ENDPOINT=https://your-proxmox-server:8006/api2/json
+PROXMOX_API_TOKEN=PVEAPIToken=username@realm!token=secret
+```
+
+**Variables** (optional):
+```
+PROXMOX_NODE=hp (default)
+PROXMOX_INSECURE=true (for self-signed certificates)
+```
+
 ## Contributing
 
 1. Fork the repository
 2. Create a feature branch
 3. Make changes
 4. Test thoroughly
-5. Submit a pull request
+5. Submit a pull request (CI will automatically run terraform plan)
+6. After review and merge, CI will automatically apply changes
 
 ## License
 

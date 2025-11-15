@@ -19,3 +19,40 @@ variable "proxmox_tls_insecure" {
   type        = bool
   default     = true
 }
+
+# Talos VM Configuration
+variable "talos_vm_name" {
+  description = "Name of the Talos VM"
+  type        = string
+  default     = "talos-vm-01"
+}
+
+variable "talos_vm_cores" {
+  description = "Number of CPU cores for the Talos VM"
+  type        = number
+  default     = 2
+}
+
+variable "talos_vm_memory" {
+  description = "Memory in MB for the Talos VM"
+  type        = number
+  default     = 4096
+}
+
+variable "talos_vm_disk_size" {
+  description = "Disk size for the Talos VM (e.g., '32G')"
+  type        = string
+  default     = "32G"
+}
+
+variable "talos_vm_storage" {
+  description = "Storage location for the Talos VM disk"
+  type        = string
+  default     = "local-lvm"
+}
+
+variable "talos_vm_bridge" {
+  description = "Network bridge for the Talos VM"
+  type        = string
+  default     = "vmbr0"
+}

@@ -3,3 +3,11 @@ proxmox_api_url          = "https://your-proxmox-server:8006/api2/json"
 proxmox_api_token_id     = "root@pam!your-token-name"
 proxmox_api_token_secret = "your-token-secret-here"
 proxmox_tls_insecure     = true
+
+# Talos VM Configuration (optional - defaults are provided)
+talos_vm_name    = "talos-vm-01"
+talos_vm_cores   = 2
+talos_vm_memory  = 4096
+talos_vm_disk_size = "32G"
+talos_vm_storage = "local-lvm"
+talos_vm_bridge  = "vmbr0"

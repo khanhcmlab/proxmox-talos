@@ -264,6 +264,8 @@ resource "proxmox_virtual_environment_vm" "talos_control_plane_1" {
   name      = "talos-control-plane-1"
   node_name = "hp"
 
+  depends_on = [proxmox_virtual_environment_file.talos_config_cp1]
+
   cpu {
     cores = 2
     type  = "x86-64-v2-AES"
@@ -300,6 +302,8 @@ resource "proxmox_virtual_environment_vm" "talos_control_plane_1" {
 resource "proxmox_virtual_environment_vm" "talos_worker_1" {
   name      = "talos-worker-1"
   node_name = "hp"
+
+  depends_on = [proxmox_virtual_environment_file.talos_config_worker1]
 
   cpu {
     cores = 2
@@ -338,6 +342,8 @@ resource "proxmox_virtual_environment_vm" "talos_control_plane_2" {
   name      = "talos-control-plane-2"
   node_name = "gl"
 
+  depends_on = [proxmox_virtual_environment_file.talos_config_cp2]
+
   cpu {
     cores = 2
     type  = "x86-64-v2-AES"
@@ -375,6 +381,8 @@ resource "proxmox_virtual_environment_vm" "talos_worker_2" {
   name      = "talos-worker-2"
   node_name = "gl"
 
+  depends_on = [proxmox_virtual_environment_file.talos_config_worker2]
+
   cpu {
     cores = 2
     type  = "x86-64-v2-AES"
@@ -411,6 +419,8 @@ resource "proxmox_virtual_environment_vm" "talos_worker_2" {
 resource "proxmox_virtual_environment_vm" "talos_control_plane_3" {
   name      = "talos-control-plane-3"
   node_name = "hoang1"
+
+  depends_on = [proxmox_virtual_environment_file.talos_config_cp3]
 
   cpu {
     cores = 2

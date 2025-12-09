@@ -97,12 +97,6 @@ resource "proxmox_virtual_environment_vm" "talos_control_plane_1" {
         gateway = "192.168.1.1"
       }
     }
-
-    user_account {
-      username = var.vm_user
-      password = var.vm_password
-      keys     = [var.vm_ssh_public_key]
-    }
   }
 }
 
@@ -135,12 +129,6 @@ resource "proxmox_virtual_environment_vm" "talos_worker_1" {
         address = "192.168.1.53/24"
         gateway = "192.168.1.1"
       }
-    }
-
-    user_account {
-      username = var.vm_user
-      password = var.vm_password
-      keys     = [var.vm_ssh_public_key]
     }
   }
 }
@@ -175,12 +163,6 @@ resource "proxmox_virtual_environment_vm" "talos_control_plane_2" {
         gateway = "192.168.1.1"
       }
     }
-
-    user_account {
-      username = var.vm_user
-      password = var.vm_password
-      keys     = [var.vm_ssh_public_key]
-    }
   }
 }
 
@@ -214,12 +196,6 @@ resource "proxmox_virtual_environment_vm" "talos_worker_2" {
         gateway = "192.168.1.1"
       }
     }
-
-    user_account {
-      username = var.vm_user
-      password = var.vm_password
-      keys     = [var.vm_ssh_public_key]
-    }
   }
 }
 
@@ -252,12 +228,6 @@ resource "proxmox_virtual_environment_vm" "talos_control_plane_3" {
         address = "192.168.1.52/24"
         gateway = "192.168.1.1"
       }
-    }
-
-    user_account {
-      username = var.vm_user
-      password = var.vm_password
-      keys     = [var.vm_ssh_public_key]
     }
   }
 }

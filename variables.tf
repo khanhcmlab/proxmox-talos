@@ -40,3 +40,13 @@ variable "proxmox_host_hoang2" {
   type        = string
 }
 
+variable "ssh_user" {
+  description = "SSH User for Proxmox Host"
+  type        = string
+}
+
+variable "ssh_private_key" {
+  description = "SSH Private Key for Proxmox Host"
+  type        = string
+  sensitive   = true
+}

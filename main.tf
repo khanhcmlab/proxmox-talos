@@ -44,6 +44,66 @@ provider "proxmox" {
   }
 }
 
+resource "null_resource" "create_snippets_dir_hp" {
+  provisioner "remote-exec" {
+    connection {
+      type        = "ssh"
+      user        = var.ssh_user
+      private_key = var.ssh_private_key
+      host        = var.proxmox_host
+    }
+
+    inline = [
+      "mkdir -p /var/lib/vz/snippets"
+    ]
+  }
+}
+
+resource "null_resource" "create_snippets_dir_gl" {
+  provisioner "remote-exec" {
+    connection {
+      type        = "ssh"
+      user        = var.ssh_user
+      private_key = var.ssh_private_key
+      host        = var.proxmox_host_gl
+    }
+
+    inline = [
+      "mkdir -p /var/lib/vz/snippets"
+    ]
+  }
+}
+
+resource "null_resource" "create_snippets_dir_hoang1" {
+  provisioner "remote-exec" {
+    connection {
+      type        = "ssh"
+      user        = var.ssh_user
+      private_key = var.ssh_private_key
+      host        = var.proxmox_host_hoang1
+    }
+
+    inline = [
+      "mkdir -p /var/lib/vz/snippets"
+    ]
+  }
+}
+
+resource "null_resource" "create_snippets_dir_hoang2" {
+  provisioner "remote-exec" {
+    connection {
+      type        = "ssh"
+      user        = var.ssh_user
+      private_key = var.ssh_private_key
+      host        = var.proxmox_host_hoang2
+    }
+
+    inline = [
+      "mkdir -p /var/lib/vz/snippets"
+    ]
+  }
+}
+
 resource "proxmox_virtual_environment_download_file" "talos_image" {
   content_type        = "iso"
   datastore_id        = "local"
@@ -85,6 +145,8 @@ resource "proxmox_virtual_environment_file" "talos_config_cp1" {
   datastore_id = "local"
   node_name    = "hp"
 
+  depends_on = [null_resource.create_snippets_dir_hp]
+
   source_raw {
     data = <<EOF
 machine:
@@ -106,6 +168,8 @@ resource "proxmox_virtual_environment_file" "talos_config_worker1" {
   content_type = "snippets"
   datastore_id = "local"
   node_name    = "hp"
+
+  depends_on = [null_resource.create_snippets_dir_hp]
 
   source_raw {
     data = <<EOF
@@ -129,6 +193,8 @@ resource "proxmox_virtual_environment_file" "talos_config_cp2" {
   datastore_id = "local"
   node_name    = "gl"
 
+  depends_on = [null_resource.create_snippets_dir_gl]
+
   source_raw {
     data = <<EOF
 machine:
@@ -151,6 +217,8 @@ resource "proxmox_virtual_environment_file" "talos_config_worker2" {
   datastore_id = "local"
   node_name    = "gl"
 
+  depends_on = [null_resource.create_snippets_dir_gl]
+
   source_raw {
     data = <<EOF
 machine:
@@ -172,6 +240,8 @@ resource "proxmox_virtual_environment_file" "talos_config_cp3" {
   content_type = "snippets"
   datastore_id = "local"
   node_name    = "hoang1"
+
+  depends_on = [null_resource.create_snippets_dir_hoang1]
 
   source_raw {
     data = <<EOF

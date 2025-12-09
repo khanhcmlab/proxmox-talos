@@ -9,12 +9,12 @@ on:
       - '.github/workflows/terraform-apply.yml'
 
 env:
-  TF_VERSION: '1.9'
+  TF_VERSION: '1.14.0'
 
 jobs:
   terraform-apply:
     name: Terraform Apply
-    runs-on: ubuntu-latest
+    runs-on: terraform
     
     steps:
       - name: Checkout code
@@ -42,18 +42,27 @@ jobs:
         run: terraform plan -no-color -input=false -out=tfplan
         env:
           TF_VAR_proxmox_api_url: ${{ secrets.PROXMOX_API_URL }}
-          TF_VAR_proxmox_api_token_id: ${{ secrets.PROXMOX_API_TOKEN_ID }}
-          TF_VAR_proxmox_api_token_secret: ${{ secrets.PROXMOX_API_TOKEN_SECRET }}
+          TF_VAR_proxmox_user: ${{ secrets.PROXMOX_USER }}
+          TF_VAR_proxmox_password: ${{ secrets.PROXMOX_PASSWORD }}
           TF_VAR_proxmox_tls_insecure: ${{ secrets.PROXMOX_TLS_INSECURE }}
+          TF_VAR_proxmox_host: ${{ secrets.PROXMOX_HOST }}
+          TF_VAR_proxmox_host_gl: ${{ secrets.PROXMOX_HOST_GL }}
+          TF_VAR_proxmox_host_hoang1: ${{ secrets.PROXMOX_HOST_HOANG1 }}
+          TF_VAR_proxmox_host_hoang2: ${{ secrets.PROXMOX_HOST_HOANG2 }}
+
 
       - name: Terraform Apply
         id: apply
         run: terraform apply -auto-approve -input=false tfplan
         env:
           TF_VAR_proxmox_api_url: ${{ secrets.PROXMOX_API_URL }}
-          TF_VAR_proxmox_api_token_id: ${{ secrets.PROXMOX_API_TOKEN_ID }}
-          TF_VAR_proxmox_api_token_secret: ${{ secrets.PROXMOX_API_TOKEN_SECRET }}
+          TF_VAR_proxmox_user: ${{ secrets.PROXMOX_USER }}
+          TF_VAR_proxmox_password: ${{ secrets.PROXMOX_PASSWORD }}
           TF_VAR_proxmox_tls_insecure: ${{ secrets.PROXMOX_TLS_INSECURE }}
+          TF_VAR_proxmox_host: ${{ secrets.PROXMOX_HOST }}
+          TF_VAR_proxmox_host_gl: ${{ secrets.PROXMOX_HOST_GL }}
+          TF_VAR_proxmox_host_hoang1: ${{ secrets.PROXMOX_HOST_HOANG1 }}
+          TF_VAR_proxmox_host_hoang2: ${{ secrets.PROXMOX_HOST_HOANG2 }}
 
       - name: Create summary
         if: always()

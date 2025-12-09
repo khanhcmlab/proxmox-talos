@@ -23,8 +23,6 @@ provider "proxmox" {
 
   ssh {
     agent       = false
-    username    = var.ssh_user
-    private_key = var.ssh_private_key
     node {
       name    = "hp"
       address = var.proxmox_host
@@ -36,6 +34,10 @@ provider "proxmox" {
     node {
       name    = "hoang1"
       address = var.proxmox_host_hoang1
+    }
+    node {
+      name    = "hoang2"
+      address = var.proxmox_host_hoang2
     }
   }
 }
@@ -62,6 +64,15 @@ resource "proxmox_virtual_environment_download_file" "talos_image_hoang1" {
   content_type        = "iso"
   datastore_id        = "local"
   node_name           = "hoang1"
+  url                 = "https://github.com/siderolabs/talos/releases/download/v1.11.5/metal-amd64.iso"
+  file_name           = "talos-metal-amd64.iso"
+  overwrite_unmanaged = true
+}
+
+resource "proxmox_virtual_environment_download_file" "talos_image_hoang2" {
+  content_type        = "iso"
+  datastore_id        = "local"
+  node_name           = "hoang2"
   url                 = "https://github.com/siderolabs/talos/releases/download/v1.11.5/metal-amd64.iso"
   file_name           = "talos-metal-amd64.iso"
   overwrite_unmanaged = true

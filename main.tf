@@ -8,7 +8,7 @@ terraform {
 
   backend "s3" {
     bucket         = "khanhcmlab-terraform-state"
-    key            = "proxmox-services/terraform.tfstate"
+    key            = "proxmox-talos/terraform.tfstate"
     region         = "us-east-1"
     dynamodb_table = "khanhcmlab-terraform-locks"
     encrypt        = true

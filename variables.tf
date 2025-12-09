@@ -3,13 +3,13 @@ variable "proxmox_api_url" {
   type        = string
 }
 
-variable "proxmox_api_token_id" {
-  description = "Proxmox API Token ID (e.g., root@pam!mytoken)"
+variable "proxmox_user" {
+  description = "Proxmox User (e.g., root@pam)"
   type        = string
 }
 
-variable "proxmox_api_token_secret" {
-  description = "Proxmox API Token Secret"
+variable "proxmox_password" {
+  description = "Proxmox Password"
   type        = string
   sensitive   = true
 }
@@ -19,3 +19,24 @@ variable "proxmox_tls_insecure" {
   type        = bool
   default     = true
 }
+
+variable "proxmox_host" {
+  description = "Proxmox Hostname or IP (Node hp)"
+  type        = string
+}
+
+variable "proxmox_host_gl" {
+  description = "Proxmox Hostname or IP (Node gl)"
+  type        = string
+}
+
+variable "proxmox_host_hoang1" {
+  description = "Proxmox Hostname or IP (Node hoang1)"
+  type        = string
+}
+
+variable "proxmox_host_hoang2" {
+  description = "Proxmox Hostname or IP (Node hoang2)"
+  type        = string
+}
+

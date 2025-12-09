@@ -86,6 +86,7 @@ resource "proxmox_virtual_environment_vm" "talos_control_plane_1" {
 
   cpu {
     cores = 2
+    type  = "x86-64-v2-AES"
   }
 
   memory {
@@ -119,6 +120,7 @@ resource "proxmox_virtual_environment_vm" "talos_worker_1" {
 
   cpu {
     cores = 2
+    type  = "x86-64-v2-AES"
   }
 
   memory {
@@ -152,6 +154,7 @@ resource "proxmox_virtual_environment_vm" "talos_control_plane_2" {
 
   cpu {
     cores = 2
+    type  = "x86-64-v2-AES"
   }
 
   memory {
@@ -185,6 +188,7 @@ resource "proxmox_virtual_environment_vm" "talos_worker_2" {
 
   cpu {
     cores = 2
+    type  = "x86-64-v2-AES"
   }
 
   memory {
@@ -218,6 +222,7 @@ resource "proxmox_virtual_environment_vm" "talos_control_plane_3" {
 
   cpu {
     cores = 2
+    type  = "x86-64-v2-AES"
   }
 
   memory {

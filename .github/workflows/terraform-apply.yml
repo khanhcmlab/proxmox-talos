@@ -50,6 +50,8 @@ jobs:
           TF_VAR_proxmox_host_gl: ${{ secrets.PROXMOX_HOST_GL }}
           TF_VAR_proxmox_host_hoang1: ${{ secrets.PROXMOX_HOST_HOANG1 }}
           TF_VAR_proxmox_host_hoang2: ${{ secrets.PROXMOX_HOST_HOANG2 }}
+          TF_VAR_ssh_user: ${{ secrets.SSH_USER }}
+          TF_VAR_ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
 
 
       - name: Terraform Apply
@@ -64,6 +66,8 @@ jobs:
           TF_VAR_proxmox_host_gl: ${{ secrets.PROXMOX_HOST_GL }}
           TF_VAR_proxmox_host_hoang1: ${{ secrets.PROXMOX_HOST_HOANG1 }}
           TF_VAR_proxmox_host_hoang2: ${{ secrets.PROXMOX_HOST_HOANG2 }}
+          TF_VAR_ssh_user: ${{ secrets.SSH_USER }}
+          TF_VAR_ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
 
       - name: Create summary
         if: always()

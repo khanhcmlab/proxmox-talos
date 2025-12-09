@@ -23,6 +23,8 @@ provider "proxmox" {
 
   ssh {
     agent       = false
+    username    = var.ssh_user
+    private_key = var.ssh_private_key
     node {
       name    = "hp"
       address = var.proxmox_host

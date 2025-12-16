@@ -363,7 +363,7 @@ resource "talos_cluster_kubeconfig" "this" {
 }
 
 output "talosconfig" {
-  value     = talos_machine_secrets.this.client_configuration.talos_config
+  value     = talos_machine_secrets.this.client_configuration
   sensitive = true
 }
 

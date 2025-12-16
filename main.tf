@@ -4,11 +4,15 @@ terraform {
       source  = "bpg/proxmox"
       version = "0.87.0"
     }
+    talos = {
+      source  = "siderolabs/talos"
+      version = "0.7.0"
+    }
   }
 
   backend "s3" {
     bucket         = "khanhcmlab-terraform-state"
-    key            = "proxmox-services/terraform.tfstate"
+    key            = "proxmox-talos/terraform.tfstate"
     region         = "us-east-1"
     dynamodb_table = "khanhcmlab-terraform-locks"
     encrypt        = true
@@ -103,15 +107,6 @@ resource "proxmox_virtual_environment_vm" "talos_control_plane_1" {
   network_device {
     bridge = "vmbr0"
   }
-
-  initialization {
-    ip_config {
-      ipv4 {
-        address = "192.168.1.50/24"
-        gateway = "192.168.1.1"
-      }
-    }
-  }
 }
 
 resource "proxmox_virtual_environment_vm" "talos_worker_1" {
@@ -136,15 +131,6 @@ resource "proxmox_virtual_environment_vm" "talos_worker_1" {
 
   network_device {
     bridge = "vmbr0"
-  }
-
-  initialization {
-    ip_config {
-      ipv4 {
-        address = "192.168.1.53/24"
-        gateway = "192.168.1.1"
-      }
-    }
   }
 }
 
@@ -171,15 +157,6 @@ resource "proxmox_virtual_environment_vm" "talos_control_plane_2" {
   network_device {
     bridge = "vmbr0"
   }
-
-  initialization {
-    ip_config {
-      ipv4 {
-        address = "192.168.1.51/24"
-        gateway = "192.168.1.1"
-      }
-    }
-  }
 }
 
 resource "proxmox_virtual_environment_vm" "talos_worker_2" {
@@ -204,15 +181,6 @@ resource "proxmox_virtual_environment_vm" "talos_worker_2" {
 
   network_device {
     bridge = "vmbr0"
-  }
-
-  initialization {
-    ip_config {
-      ipv4 {
-        address = "192.168.1.54/24"
-        gateway = "192.168.1.1"
-      }
-    }
   }
 }
 
@@ -239,13 +207,167 @@ resource "proxmox_virtual_environment_vm" "talos_control_plane_3" {
   network_device {
     bridge = "vmbr0"
   }
+}
 
-  initialization {
-    ip_config {
-      ipv4 {
-        address = "192.168.1.52/24"
-        gateway = "192.168.1.1"
+# Talos Cluster Configuration
+resource "talos_machine_secrets" "this" {}
+
+data "talos_machine_configuration" "control_plane_1" {
+  cluster_name     = "home-lab"
+  cluster_endpoint = "https://${proxmox_virtual_environment_vm.talos_control_plane_1.ipv4_addresses[1][0]}:6443"
+  machine_type     = "controlplane"
+  machine_secrets  = talos_machine_secrets.this.machine_secrets
+
+  config_patches = [
+    yamlencode({
+      machine = {
+        network = {
+          hostname = "talos-cp1"
+        }
       }
-    }
-  }
+    })
+  ]
+}
+
+data "talos_machine_configuration" "control_plane_2" {
+  cluster_name     = "home-lab"
+  cluster_endpoint = "https://${proxmox_virtual_environment_vm.talos_control_plane_1.ipv4_addresses[1][0]}:6443"
+  machine_type     = "controlplane"
+  machine_secrets  = talos_machine_secrets.this.machine_secrets
+
+  config_patches = [
+    yamlencode({
+      machine = {
+        network = {
+          hostname = "talos-cp2"
+        }
+      }
+    })
+  ]
+}
+
+data "talos_machine_configuration" "control_plane_3" {
+  cluster_name     = "home-lab"
+  cluster_endpoint = "https://${proxmox_virtual_environment_vm.talos_control_plane_1.ipv4_addresses[1][0]}:6443"
+  machine_type     = "controlplane"
+  machine_secrets  = talos_machine_secrets.this.machine_secrets
+
+  config_patches = [
+    yamlencode({
+      machine = {
+        network = {
+          hostname = "talos-cp3"
+        }
+      }
+    })
+  ]
+}
+
+data "talos_machine_configuration" "worker_1" {
+  cluster_name     = "home-lab"
+  cluster_endpoint = "https://${proxmox_virtual_environment_vm.talos_control_plane_1.ipv4_addresses[1][0]}:6443"
+  machine_type     = "worker"
+  machine_secrets  = talos_machine_secrets.this.machine_secrets
+
+  config_patches = [
+    yamlencode({
+      machine = {
+        network = {
+          hostname = "talos-worker1"
+        }
+      }
+    })
+  ]
+}
+
+data "talos_machine_configuration" "worker_2" {
+  cluster_name     = "home-lab"
+  cluster_endpoint = "https://${proxmox_virtual_environment_vm.talos_control_plane_1.ipv4_addresses[1][0]}:6443"
+  machine_type     = "worker"
+  machine_secrets  = talos_machine_secrets.this.machine_secrets
+
+  config_patches = [
+    yamlencode({
+      machine = {
+        network = {
+          hostname = "talos-worker2"
+        }
+      }
+    })
+  ]
+}
+
+resource "talos_machine_configuration_apply" "control_plane_1" {
+  client_configuration        = talos_machine_secrets.this.client_configuration
+  machine_configuration_input = data.talos_machine_configuration.control_plane_1.machine_configuration
+  node                        = proxmox_virtual_environment_vm.talos_control_plane_1.ipv4_addresses[1][0]
+  endpoint                    = proxmox_virtual_environment_vm.talos_control_plane_1.ipv4_addresses[1][0]
+
+  depends_on = [proxmox_virtual_environment_vm.talos_control_plane_1]
+}
+
+resource "talos_machine_configuration_apply" "control_plane_2" {
+  client_configuration        = talos_machine_secrets.this.client_configuration
+  machine_configuration_input = data.talos_machine_configuration.control_plane_2.machine_configuration
+  node                        = proxmox_virtual_environment_vm.talos_control_plane_2.ipv4_addresses[1][0]
+  endpoint                    = proxmox_virtual_environment_vm.talos_control_plane_2.ipv4_addresses[1][0]
+
+  depends_on = [proxmox_virtual_environment_vm.talos_control_plane_2]
+}
+
+resource "talos_machine_configuration_apply" "control_plane_3" {
+  client_configuration        = talos_machine_secrets.this.client_configuration
+  machine_configuration_input = data.talos_machine_configuration.control_plane_3.machine_configuration
+  node                        = proxmox_virtual_environment_vm.talos_control_plane_3.ipv4_addresses[1][0]
+  endpoint                    = proxmox_virtual_environment_vm.talos_control_plane_3.ipv4_addresses[1][0]
+
+  depends_on = [proxmox_virtual_environment_vm.talos_control_plane_3]
+}
+
+resource "talos_machine_configuration_apply" "worker_1" {
+  client_configuration        = talos_machine_secrets.this.client_configuration
+  machine_configuration_input = data.talos_machine_configuration.worker_1.machine_configuration
+  node                        = proxmox_virtual_environment_vm.talos_worker_1.ipv4_addresses[1][0]
+  endpoint                    = proxmox_virtual_environment_vm.talos_worker_1.ipv4_addresses[1][0]
+
+  depends_on = [proxmox_virtual_environment_vm.talos_worker_1]
+}
+
+resource "talos_machine_configuration_apply" "worker_2" {
+  client_configuration        = talos_machine_secrets.this.client_configuration
+  machine_configuration_input = data.talos_machine_configuration.worker_2.machine_configuration
+  node                        = proxmox_virtual_environment_vm.talos_worker_2.ipv4_addresses[1][0]
+  endpoint                    = proxmox_virtual_environment_vm.talos_worker_2.ipv4_addresses[1][0]
+
+  depends_on = [proxmox_virtual_environment_vm.talos_worker_2]
+}
+
+resource "talos_machine_bootstrap" "this" {
+  client_configuration = talos_machine_secrets.this.client_configuration
+  node                 = proxmox_virtual_environment_vm.talos_control_plane_1.ipv4_addresses[1][0]
+  endpoint             = proxmox_virtual_environment_vm.talos_control_plane_1.ipv4_addresses[1][0]
+
+  depends_on = [
+    talos_machine_configuration_apply.control_plane_1,
+    talos_machine_configuration_apply.control_plane_2,
+    talos_machine_configuration_apply.control_plane_3
+  ]
+}
+
+resource "talos_cluster_kubeconfig" "this" {
+  client_configuration = talos_machine_secrets.this.client_configuration
+  node                 = proxmox_virtual_environment_vm.talos_control_plane_1.ipv4_addresses[1][0]
+  endpoint             = proxmox_virtual_environment_vm.talos_control_plane_1.ipv4_addresses[1][0]
+
+  depends_on = [talos_machine_bootstrap.this]
+}
+
+output "talosconfig" {
+  value     = talos_machine_secrets.this.client_configuration
+  sensitive = true
+}
+
+output "kubeconfig" {
+  value     = talos_cluster_kubeconfig.this.kubeconfig_raw
+  sensitive = true
 }

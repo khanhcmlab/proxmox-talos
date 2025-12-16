@@ -50,3 +50,27 @@ variable "ssh_private_key" {
   type        = string
   sensitive   = true
 }
+
+variable "talos_control_plane_vip" {
+  description = "Virtual IP for Talos control plane (load balancer or first control plane)"
+  type        = string
+  default     = "192.168.1.100"
+}
+
+variable "talos_node_ips" {
+  description = "IP addresses for Talos nodes"
+  type = object({
+    control_plane_1 = string
+    control_plane_2 = string
+    control_plane_3 = string
+    worker_1        = string
+    worker_2        = string
+  })
+  default = {
+    control_plane_1 = "192.168.1.50"
+    control_plane_2 = "192.168.1.51"
+    control_plane_3 = "192.168.1.52"
+    worker_1        = "192.168.1.53"
+    worker_2        = "192.168.1.54"
+  }
+}

@@ -354,7 +354,7 @@ resource "talos_machine_bootstrap" "this" {
   ]
 }
 
-data "talos_cluster_kubeconfig" "this" {
+resource "talos_cluster_kubeconfig" "this" {
   client_configuration = talos_machine_secrets.this.client_configuration
   node                 = proxmox_virtual_environment_vm.talos_control_plane_1.ipv4_addresses[1][0]
   endpoint             = proxmox_virtual_environment_vm.talos_control_plane_1.ipv4_addresses[1][0]
@@ -363,11 +363,11 @@ data "talos_cluster_kubeconfig" "this" {
 }
 
 output "talosconfig" {
-  value     = talos_machine_secrets.this.talosconfig
+  value     = talos_machine_secrets.this.client_configuration.talos_config
   sensitive = true
 }
 
 output "kubeconfig" {
-  value     = data.talos_cluster_kubeconfig.this.kubeconfig_raw
+  value     = talos_cluster_kubeconfig.this.kubeconfig_raw
   sensitive = true
 }

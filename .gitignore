@@ -25,3 +25,6 @@ crash.*.log
 # OS
 .DS_Store
 Thumbs.db
+
+#Talos _out
+talos/_out/

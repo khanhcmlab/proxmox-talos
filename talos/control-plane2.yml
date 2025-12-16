@@ -1,13 +1,15 @@
 machine:
   network:
+    hostname: control-plane2
+    nameservers:
+      - 192.168.1.1
     interfaces:
       - interface: ens18
-        dhcp: false
         addresses:
-          - 192.168.1.51/24 
+          - 192.168.1.51/24
+        mtu: 8765
         routes:
           - network: 0.0.0.0/0
             gateway: 192.168.1.1
-    nameservers:
-      - 1.1.1.1
-      - 8.8.8.8
+      - interface: ens18
+        ignore: true

@@ -87,6 +87,11 @@ resource "proxmox_virtual_environment_download_file" "talos_image_hoang2" {
 resource "proxmox_virtual_environment_vm" "talos_control_plane_1" {
   name      = "talos-control-plane-1"
   node_name = "hp"
+  started   = true
+
+  agent {
+    enabled = true
+  }
 
   cpu {
     cores = 2
@@ -107,11 +112,22 @@ resource "proxmox_virtual_environment_vm" "talos_control_plane_1" {
   network_device {
     bridge = "vmbr0"
   }
+
+  lifecycle {
+    ignore_changes = [
+      started
+    ]
+  }
 }
 
 resource "proxmox_virtual_environment_vm" "talos_worker_1" {
   name      = "talos-worker-1"
   node_name = "hp"
+  started   = true
+
+  agent {
+    enabled = true
+  }
 
   cpu {
     cores = 2
@@ -132,11 +148,22 @@ resource "proxmox_virtual_environment_vm" "talos_worker_1" {
   network_device {
     bridge = "vmbr0"
   }
+
+  lifecycle {
+    ignore_changes = [
+      started
+    ]
+  }
 }
 
 resource "proxmox_virtual_environment_vm" "talos_control_plane_2" {
   name      = "talos-control-plane-2"
   node_name = "gl"
+  started   = true
+
+  agent {
+    enabled = true
+  }
 
   cpu {
     cores = 2
@@ -157,11 +184,22 @@ resource "proxmox_virtual_environment_vm" "talos_control_plane_2" {
   network_device {
     bridge = "vmbr0"
   }
+
+  lifecycle {
+    ignore_changes = [
+      started
+    ]
+  }
 }
 
 resource "proxmox_virtual_environment_vm" "talos_worker_2" {
   name      = "talos-worker-2"
   node_name = "gl"
+  started   = true
+
+  agent {
+    enabled = true
+  }
 
   cpu {
     cores = 2
@@ -182,11 +220,22 @@ resource "proxmox_virtual_environment_vm" "talos_worker_2" {
   network_device {
     bridge = "vmbr0"
   }
+
+  lifecycle {
+    ignore_changes = [
+      started
+    ]
+  }
 }
 
 resource "proxmox_virtual_environment_vm" "talos_control_plane_3" {
   name      = "talos-control-plane-3"
   node_name = "hoang1"
+  started   = true
+
+  agent {
+    enabled = true
+  }
 
   cpu {
     cores = 2
@@ -206,6 +255,12 @@ resource "proxmox_virtual_environment_vm" "talos_control_plane_3" {
 
   network_device {
     bridge = "vmbr0"
+  }
+
+  lifecycle {
+    ignore_changes = [
+      started
+    ]
   }
 }
 

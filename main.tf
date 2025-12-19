@@ -259,3 +259,76 @@ resource "proxmox_virtual_environment_vm" "talos_control_plane_3" {
     ]
   }
 }
+
+resource "proxmox_virtual_environment_vm" "talos_worker_3" {
+  name      = "talos-worker-3"
+  node_name = "hoang1"
+  started   = true
+
+  agent {
+    enabled = true
+  }
+
+  cpu {
+    cores = 2
+    type  = "x86-64-v2-AES"
+  }
+
+  memory {
+    dedicated = 6144
+  }
+
+  disk {
+    datastore_id = "local-lvm"
+    file_id      = proxmox_virtual_environment_download_file.talos_image_gl.id
+    interface    = "scsi0"
+    size         = 25
+  }
+
+  network_device {
+    bridge = "vmbr0"
+  }
+
+  lifecycle {
+    ignore_changes = [
+      started
+    ]
+  }
+}
+
+
+resource "proxmox_virtual_environment_vm" "talos_worker_4" {
+  name      = "talos-worker-4"
+  node_name = "hoang2"
+  started   = true
+
+  agent {
+    enabled = true
+  }
+
+  cpu {
+    cores = 3
+    type  = "x86-64-v2-AES"
+  }
+
+  memory {
+    dedicated = 7168
+  }
+
+  disk {
+    datastore_id = "local-lvm"
+    file_id      = proxmox_virtual_environment_download_file.talos_image_gl.id
+    interface    = "scsi0"
+    size         = 25
+  }
+
+  network_device {
+    bridge = "vmbr0"
+  }
+
+  lifecycle {
+    ignore_changes = [
+      started
+    ]
+  }
+}

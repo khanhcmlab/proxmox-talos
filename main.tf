@@ -33,10 +33,10 @@ provider "proxmox" {
       name    = "gl"
       address = var.proxmox_host_gl
     }
-    node {
-      name    = "hoang1"
-      address = var.proxmox_host_hoang1
-    }
+    # node {
+    #   name    = "hoang1"
+    #   address = var.proxmox_host_hoang1
+    # }
     node {
       name    = "hoang2"
       address = var.proxmox_host_hoang2
@@ -62,14 +62,14 @@ resource "proxmox_virtual_environment_download_file" "talos_image_gl" {
   overwrite_unmanaged = true
 }
 
-resource "proxmox_virtual_environment_download_file" "talos_image_hoang1" {
-  content_type        = "iso"
-  datastore_id        = "local"
-  node_name           = "hoang1"
-  url                 = "https://github.com/siderolabs/talos/releases/download/v1.11.5/metal-amd64.iso"
-  file_name           = "talos-metal-amd64.iso"
-  overwrite_unmanaged = true
-}
+# resource "proxmox_virtual_environment_download_file" "talos_image_hoang1" {
+#   content_type        = "iso"
+#   datastore_id        = "local"
+#   node_name           = "hoang1"
+#   url                 = "https://github.com/siderolabs/talos/releases/download/v1.11.5/metal-amd64.iso"
+#   file_name           = "talos-metal-amd64.iso"
+#   overwrite_unmanaged = true
+# }
 
 resource "proxmox_virtual_environment_download_file" "talos_image_hoang2" {
   content_type        = "iso"

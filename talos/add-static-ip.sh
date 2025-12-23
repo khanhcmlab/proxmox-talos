@@ -56,6 +56,10 @@ talosctl apply-config --insecure -n $WORKER1 --file _out/config/worker.yaml --co
 echo "Applying config to Worker 2..."
 talosctl apply-config --insecure -n $WORKER2 --file _out/config/worker.yaml --config-patch @worker2.yml
 
+# Apply config to Worker 3
+echo "Applying config to Worker 3..."
+talosctl apply-config --insecure -n $WORKER3 --file _out/config/worker.yaml --config-patch @worker3.yml
+
 # talosctl bootstrap --nodes $NEW_CONTROL_PLANE_1 
 # talosctl bootstrap --nodes 192.168.1.50 
 # talosctl config endpoint $NEW_CONTROL_PLANE_1 $NEW_CONTROL_PLANE_2 $NEW_CONTROL_PLANE_3

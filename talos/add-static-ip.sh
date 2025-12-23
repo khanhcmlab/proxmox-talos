@@ -3,11 +3,12 @@
 CLUSTER_NAME=home-lab
 
 # Current DHCP IPs
-CONTROL_PLANE_1=192.168.1.50
-CONTROL_PLANE_2=192.168.1.51
-CONTROL_PLANE_3=192.168.1.52
-WORKER1=192.168.1.53
-WORKER2=192.168.1.54
+CONTROL_PLANE_1=192.168.1.23
+CONTROL_PLANE_2=192.168.1.206
+CONTROL_PLANE_3=192.168.1.153
+WORKER1=192.168.1.176
+WORKER2=192.168.1.55
+WORKER3=192.168.1.239
 
 # Target Static IPs
 NEW_CONTROL_PLANE_1=192.168.1.50
@@ -15,6 +16,7 @@ NEW_CONTROL_PLANE_2=192.168.1.51
 NEW_CONTROL_PLANE_3=192.168.1.52
 NEW_WORKER1=192.168.1.53
 NEW_WORKER2=192.168.1.54
+NEW_WORKER3=192.168.1.55
 
 # VIP
 
@@ -55,7 +57,7 @@ echo "Applying config to Worker 2..."
 talosctl apply-config --insecure -n $WORKER2 --file _out/config/worker.yaml --config-patch @worker2.yml
 
 # talosctl bootstrap --nodes $NEW_CONTROL_PLANE_1 
-talosctl bootstrap --nodes 192.168.1.50 
+# talosctl bootstrap --nodes 192.168.1.50 
 # talosctl config endpoint $NEW_CONTROL_PLANE_1 $NEW_CONTROL_PLANE_2 $NEW_CONTROL_PLANE_3
 # talosctl kubeconfig --nodes $NEW_CONTROL_PLANE_1
 

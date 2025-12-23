@@ -30,11 +30,6 @@ variable "proxmox_host_gl" {
   type        = string
 }
 
-variable "proxmox_host_hoang1" {
-  description = "Proxmox Hostname or IP (Node hoang1)"
-  type        = string
-}
-
 variable "proxmox_host_hoang2" {
   description = "Proxmox Hostname or IP (Node hoang2)"
   type        = string

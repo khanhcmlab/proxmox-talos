@@ -35,6 +35,11 @@ variable "proxmox_host_hoang2" {
   type        = string
 }
 
+variable "proxmox_host_hoang1" {
+  description = "Proxmox Hostname or IP (Node hoang1)"
+  type        = string
+}
+
 variable "ssh_user" {
   description = "SSH User for Proxmox Host"
   type        = string

@@ -4,7 +4,7 @@ machine:
       - interface: ens18
         dhcp: false
         addresses:
-          - 192.168.1.55/24
+          - 192.168.1.56/24
         routes:
           - network: 0.0.0.0/0
             gateway: 192.168.1.1

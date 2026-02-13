@@ -41,6 +41,10 @@ provider "proxmox" {
       name    = "hoang2"
       address = var.proxmox_host_hoang2
     }
+    node {
+      name    = "as"
+      address = var.proxmox_host_as
+    }
   }
 }
 
@@ -75,6 +79,15 @@ resource "proxmox_virtual_environment_download_file" "talos_image_hoang1" {
   content_type        = "iso"
   datastore_id        = "local"
   node_name           = "hoang1"
+  url                 = "https://github.com/siderolabs/talos/releases/download/v1.11.5/metal-amd64.iso"
+  file_name           = "talos-metal-amd64.iso"
+  overwrite_unmanaged = true
+}
+
+resource "proxmox_virtual_environment_download_file" "talos_image_as" {
+  content_type        = "iso"
+  datastore_id        = "local"
+  node_name           = "as"
   url                 = "https://github.com/siderolabs/talos/releases/download/v1.11.5/metal-amd64.iso"
   file_name           = "talos-metal-amd64.iso"
   overwrite_unmanaged = true
@@ -354,6 +367,42 @@ resource "proxmox_virtual_environment_vm" "talos_worker_5" {
   disk {
     datastore_id = "local-lvm"
     file_id      = proxmox_virtual_environment_download_file.talos_image_hoang1.id
+    interface    = "scsi0"
+    size         = 25
+  }
+
+  network_device {
+    bridge = "vmbr0"
+  }
+
+  lifecycle {
+    ignore_changes = [
+      started
+    ]
+  }
+}
+
+resource "proxmox_virtual_environment_vm" "talos_worker_6" {
+  name      = "talos-worker-6"
+  node_name = "as"
+  started   = true
+
+  agent {
+    enabled = true
+  }
+
+  cpu {
+    cores = 4
+    type  = "x86-64-v2-AES"
+  }
+
+  memory {
+    dedicated = 12288
+  }
+
+  disk {
+    datastore_id = "local-lvm"
+    file_id      = proxmox_virtual_environment_download_file.talos_image_as.id
     interface    = "scsi0"
     size         = 25
   }

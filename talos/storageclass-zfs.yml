@@ -1,0 +1,11 @@
+kind: StorageClass
+metadata:
+  name: proxmox-zfs
+provisioner: csi.proxmox.sergelogevin.com
+reclaimPolicy: Delete
+allowVolumeExpansion: true
+parameters:
+  storage: "local-zfs" 
+  type: "disk"        
+  format: "raw"      
+  cache: "writethrough"

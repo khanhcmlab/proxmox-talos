@@ -80,6 +80,15 @@ resource "proxmox_virtual_environment_download_file" "talos_image_hoang1" {
   overwrite_unmanaged = true
 }
 
+resource "proxmox_virtual_environment_download_file" "talos_image_as" {
+  content_type        = "iso"
+  datastore_id        = "local"
+  node_name           = "as"
+  url                 = "https://github.com/siderolabs/talos/releases/download/v1.11.5/metal-amd64.iso"
+  file_name           = "talos-metal-amd64.iso"
+  overwrite_unmanaged = true
+}
+
 resource "proxmox_virtual_environment_vm" "talos_control_plane_1" {
   name      = "talos-control-plane-1"
   node_name = "hp"
@@ -226,7 +235,7 @@ resource "proxmox_virtual_environment_vm" "talos_worker_2" {
 
 resource "proxmox_virtual_environment_vm" "talos_control_plane_3" {
   name      = "talos-control-plane-3"
-  node_name = "hoang2"
+  node_name = "hp"
   started   = true
 
   agent {
@@ -271,12 +280,12 @@ resource "proxmox_virtual_environment_vm" "talos_worker_3" {
   }
 
   cpu {
-    cores = 2
+    cores = 4
     type  = "x86-64-v2-AES"
   }
 
   memory {
-    dedicated = 4096
+    dedicated = 8192
   }
 
   disk {
@@ -307,53 +316,17 @@ resource "proxmox_virtual_environment_vm" "talos_worker_4" {
   }
 
   cpu {
-    cores = 3
+    cores = 4
     type  = "x86-64-v2-AES"
   }
 
   memory {
-    dedicated = 7168
+    dedicated = 8192
   }
 
   disk {
     datastore_id = "local-lvm"
     file_id      = proxmox_virtual_environment_download_file.talos_image_gl.id
-    interface    = "scsi0"
-    size         = 25
-  }
-
-  network_device {
-    bridge = "vmbr0"
-  }
-
-  lifecycle {
-    ignore_changes = [
-      started
-    ]
-  }
-}
-
-resource "proxmox_virtual_environment_vm" "talos_worker_5" {
-  name      = "talos-worker-5"
-  node_name = "hoang1"
-  started   = true
-
-  agent {
-    enabled = true
-  }
-
-  cpu {
-    cores = 3
-    type  = "x86-64-v2-AES"
-  }
-
-  memory {
-    dedicated = 7168
-  }
-
-  disk {
-    datastore_id = "local-lvm"
-    file_id      = proxmox_virtual_environment_download_file.talos_image_hoang1.id
     interface    = "scsi0"
     size         = 25
   }

@@ -3,12 +3,14 @@
 CLUSTER_NAME=home-lab
 
 # Current DHCP IPs
-CONTROL_PLANE_1=192.168.1.201
-CONTROL_PLANE_2=192.168.1.114
-CONTROL_PLANE_3=192.168.1.97
-WORKER1=192.168.1.180
-WORKER2=192.168.1.70
-WORKER3=192.168.1.223
+CONTROL_PLANE_1=192.168.1.41
+CONTROL_PLANE_2=192.168.1.35
+CONTROL_PLANE_3=192.168.1.143
+WORKER1=192.168.1.22
+WORKER2=192.168.1.170
+WORKER3=192.168.1.147
+WORKER4=192.168.1.18
+
 
 # Target Static IPs
 NEW_CONTROL_PLANE_1=192.168.1.50
@@ -17,6 +19,7 @@ NEW_CONTROL_PLANE_3=192.168.1.52
 NEW_WORKER1=192.168.1.53
 NEW_WORKER2=192.168.1.54
 NEW_WORKER3=192.168.1.55
+NEW_WORKER4=192.168.1.56
 
 # VIP
 
@@ -59,6 +62,10 @@ talosctl apply-config --insecure -n $WORKER2 --file _out/config/worker.yaml --co
 # Apply config to Worker 3
 echo "Applying config to Worker 3..."
 talosctl apply-config --insecure -n $WORKER3 --file _out/config/worker.yaml --config-patch @worker3.yml
+
+# Apply config to Worker 4
+echo "Applying config to Worker 4..."
+talosctl apply-config --insecure -n $WORKER4 --file _out/config/worker.yaml --config-patch @worker4.yml
 
 # talosctl bootstrap --nodes $NEW_CONTROL_PLANE_1 
 # talosctl bootstrap --nodes 192.168.1.50 

@@ -80,14 +80,6 @@ resource "proxmox_virtual_environment_download_file" "talos_image_hoang1" {
   overwrite_unmanaged = true
 }
 
-resource "proxmox_virtual_environment_download_file" "talos_image_as" {
-  content_type        = "iso"
-  datastore_id        = "local"
-  node_name           = "as"
-  url                 = "https://github.com/siderolabs/talos/releases/download/v1.12.4/metal-amd64.iso"
-  file_name           = "talos-metal-amd64.iso"
-  overwrite_unmanaged = true
-}
 
 resource "proxmox_virtual_environment_vm" "talos_control_plane_1" {
   name      = "talos-control-plane-1"

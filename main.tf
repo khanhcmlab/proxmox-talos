@@ -264,7 +264,7 @@ resource "proxmox_virtual_environment_vm" "talos_control_plane_3" {
 
 resource "proxmox_virtual_environment_vm" "talos_worker_3" {
   name      = "talos-worker-3"
-  node_name = "hoang2"
+  node_name = "hoang1"
   started   = true
 
   agent {

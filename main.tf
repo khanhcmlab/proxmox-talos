@@ -245,7 +245,7 @@ resource "proxmox_virtual_environment_vm" "talos_control_plane_3" {
 
   disk {
     datastore_id = "local-lvm"
-    file_id      = proxmox_virtual_environment_download_file.talos_image_hoang2.id
+    file_id      = proxmox_virtual_environment_download_file.talos_image.id
     interface    = "scsi0"
     size         = 25
   }
@@ -282,7 +282,7 @@ resource "proxmox_virtual_environment_vm" "talos_worker_3" {
 
   disk {
     datastore_id = "local-lvm"
-    file_id      = proxmox_virtual_environment_download_file.talos_image_hoang2.id
+    file_id      = proxmox_virtual_environment_download_file.talos_image_hoang1.id
     interface    = "scsi0"
     size         = 25
   }
@@ -318,7 +318,7 @@ resource "proxmox_virtual_environment_vm" "talos_worker_4" {
 
   disk {
     datastore_id = "local-lvm"
-    file_id      = proxmox_virtual_environment_download_file.talos_image_gl.id
+    file_id      = proxmox_virtual_environment_download_file.talos_image_hoang2.id
     interface    = "scsi0"
     size         = 25
   }

@@ -48,7 +48,7 @@ resource "proxmox_virtual_environment_download_file" "talos_image" {
   content_type        = "iso"
   datastore_id        = "local"
   node_name           = "hp"
-  url                 = "https://github.com/siderolabs/talos/releases/download/v1.11.5/metal-amd64.iso"
+  url                 = "https://github.com/siderolabs/talos/releases/download/v1.12.4/metal-amd64.iso"
   file_name           = "talos-metal-amd64.iso"
   overwrite_unmanaged = true
 }
@@ -57,7 +57,7 @@ resource "proxmox_virtual_environment_download_file" "talos_image_gl" {
   content_type        = "iso"
   datastore_id        = "local"
   node_name           = "gl"
-  url                 = "https://github.com/siderolabs/talos/releases/download/v1.11.5/metal-amd64.iso"
+  url                 = "https://github.com/siderolabs/talos/releases/download/v1.12.4/metal-amd64.iso"
   file_name           = "talos-metal-amd64.iso"
   overwrite_unmanaged = true
 }
@@ -66,7 +66,7 @@ resource "proxmox_virtual_environment_download_file" "talos_image_hoang2" {
   content_type        = "iso"
   datastore_id        = "local"
   node_name           = "hoang2"
-  url                 = "https://github.com/siderolabs/talos/releases/download/v1.11.5/metal-amd64.iso"
+  url                 = "https://github.com/siderolabs/talos/releases/download/v1.12.4/metal-amd64.iso"
   file_name           = "talos-metal-amd64.iso"
   overwrite_unmanaged = true
 }
@@ -75,7 +75,7 @@ resource "proxmox_virtual_environment_download_file" "talos_image_hoang1" {
   content_type        = "iso"
   datastore_id        = "local"
   node_name           = "hoang1"
-  url                 = "https://github.com/siderolabs/talos/releases/download/v1.11.5/metal-amd64.iso"
+  url                 = "https://github.com/siderolabs/talos/releases/download/v1.12.4/metal-amd64.iso"
   file_name           = "talos-metal-amd64.iso"
   overwrite_unmanaged = true
 }
@@ -84,7 +84,7 @@ resource "proxmox_virtual_environment_download_file" "talos_image_as" {
   content_type        = "iso"
   datastore_id        = "local"
   node_name           = "as"
-  url                 = "https://github.com/siderolabs/talos/releases/download/v1.11.5/metal-amd64.iso"
+  url                 = "https://github.com/siderolabs/talos/releases/download/v1.12.4/metal-amd64.iso"
   file_name           = "talos-metal-amd64.iso"
   overwrite_unmanaged = true
 }

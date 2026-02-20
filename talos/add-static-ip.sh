@@ -3,15 +3,14 @@
 CLUSTER_NAME=home-lab
 
 # Current DHCP IPs
-CONTROL_PLANE_1=192.168.1.239
-CONTROL_PLANE_2=192.168.1.81
-CONTROL_PLANE_3=192.168.1.80
-WORKER1=192.168.1.248
-WORKER2=192.168.1.183
-WORKER3=192.168.1.145
-WORKER4=192.168.1.71
-WORKER5=192.168.1.72
-
+CONTROL_PLANE_1=192.168.1.164
+CONTROL_PLANE_2=192.168.1.16
+CONTROL_PLANE_3=192.168.1.203
+WORKER1=192.168.1.134
+WORKER2=192.168.1.192
+WORKER3=192.168.1.178
+WORKER4=192.168.1.191
+WORKER5=192.168.1.69
 
 # Target Static IPs
 NEW_CONTROL_PLANE_1=192.168.1.50
@@ -25,16 +24,15 @@ NEW_WORKER5=192.168.1.57
 
 # VIP
 
-
 talosctl gen secrets -o _out/secrets.yaml --force
 talosctl gen config --with-secrets _out/secrets.yaml $CLUSTER_NAME https://$CONTROL_PLANE_1:6443 --force -o _out/config
 
 TALOSCONFIG="_out/config/talosconfig"
 
 if [ ! -f "$TALOSCONFIG" ]; then
-    echo "Error: talosconfig not found at $TALOSCONFIG"
-    echo "Please run gen-config-and-apply.sh first to generate the config"
-    exit 1
+  echo "Error: talosconfig not found at $TALOSCONFIG"
+  echo "Please run gen-config-and-apply.sh first to generate the config"
+  exit 1
 fi
 
 echo "Patching static IP configurations to Talos nodes..."
@@ -73,8 +71,8 @@ talosctl apply-config --insecure -n $WORKER4 --file _out/config/worker.yaml --co
 echo "Applying config to Worker 5..."
 talosctl apply-config --insecure -n $WORKER5 --file _out/config/worker.yaml --config-patch @worker5.yml
 
-# talosctl bootstrap --nodes $NEW_CONTROL_PLANE_1 
-# talosctl bootstrap --nodes 192.168.1.50 
+# talosctl bootstrap --nodes $NEW_CONTROL_PLANE_1
+# talosctl bootstrap --nodes 192.168.1.50
 # talosctl config endpoint $NEW_CONTROL_PLANE_1 $NEW_CONTROL_PLANE_2 $NEW_CONTROL_PLANE_3
 # talosctl kubeconfig --nodes $NEW_CONTROL_PLANE_1
 

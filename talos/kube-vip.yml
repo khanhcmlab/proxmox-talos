@@ -25,6 +25,8 @@ machine:
               value: "32"
             - name: dns_mode
               value: first
+            - name: dhcp_mode
+              value: ipv4
             - name: cp_enable
               value: "true"
             - name: cp_namespace
@@ -51,7 +53,7 @@ machine:
               value: 192.168.1.100
             - name: prometheus_server
               value: :2112
-            image: ghcr.io/kube-vip/kube-vip:v1.0.2
+            image: ghcr.io/kube-vip/kube-vip:v1.0.4
             imagePullPolicy: IfNotPresent
             name: kube-vip
             resources: {}

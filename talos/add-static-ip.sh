@@ -10,6 +10,7 @@ WORKER1=192.168.1.248
 WORKER2=192.168.1.183
 WORKER3=192.168.1.145
 WORKER4=192.168.1.71
+WORKER5=192.168.1.72
 
 
 # Target Static IPs
@@ -20,6 +21,7 @@ NEW_WORKER1=192.168.1.53
 NEW_WORKER2=192.168.1.54
 NEW_WORKER3=192.168.1.55
 NEW_WORKER4=192.168.1.56
+NEW_WORKER5=192.168.1.57
 
 # VIP
 
@@ -66,6 +68,10 @@ talosctl apply-config --insecure -n $WORKER3 --file _out/config/worker.yaml --co
 # Apply config to Worker 4
 echo "Applying config to Worker 4..."
 talosctl apply-config --insecure -n $WORKER4 --file _out/config/worker.yaml --config-patch @worker4.yml
+
+# Apply config to Worker 5
+echo "Applying config to Worker 5..."
+talosctl apply-config --insecure -n $WORKER5 --file _out/config/worker.yaml --config-patch @worker5.yml
 
 # talosctl bootstrap --nodes $NEW_CONTROL_PLANE_1 
 # talosctl bootstrap --nodes 192.168.1.50 

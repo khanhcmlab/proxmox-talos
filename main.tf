@@ -97,7 +97,7 @@ resource "proxmox_virtual_environment_download_file" "talos_image_as" {
 
 resource "proxmox_virtual_environment_vm" "talos_control_plane_1" {
   name      = "talos-control-plane-1"
-  node_name = "hp"
+  node_name = "hoang1"
   started   = true
 
   agent {
@@ -105,12 +105,12 @@ resource "proxmox_virtual_environment_vm" "talos_control_plane_1" {
   }
 
   cpu {
-    cores = 2
+    cores = 4
     type  = "x86-64-v2-AES"
   }
 
   memory {
-    dedicated = 4096
+    dedicated = 8192
   }
 
   disk {
@@ -141,12 +141,12 @@ resource "proxmox_virtual_environment_vm" "talos_worker_1" {
   }
 
   cpu {
-    cores = 2
+    cores = 3
     type  = "x86-64-v2-AES"
   }
 
   memory {
-    dedicated = 22528
+    dedicated = 20480
   }
 
   disk {
@@ -167,118 +167,45 @@ resource "proxmox_virtual_environment_vm" "talos_worker_1" {
   }
 }
 
-resource "proxmox_virtual_environment_vm" "talos_control_plane_2" {
-  name      = "talos-control-plane-2"
-  node_name = "gl"
-  started   = true
+# resource "proxmox_virtual_environment_vm" "talos_control_plane_2" {
+#   name      = "talos-control-plane-2"
+#   node_name = "gl"
+#   started   = true
 
-  agent {
-    enabled = true
-  }
+#   agent {
+#     enabled = true
+#   }
 
-  cpu {
-    cores = 2
-    type  = "x86-64-v2-AES"
-  }
+#   cpu {
+#     cores = 2
+#     type  = "x86-64-v2-AES"
+#   }
 
-  memory {
-    dedicated = 4096
-  }
+#   memory {
+#     dedicated = 4096
+#   }
 
-  disk {
-    datastore_id = "local-lvm"
-    file_id      = proxmox_virtual_environment_download_file.talos_image_gl.id
-    interface    = "scsi0"
-    size         = 25
-  }
+#   disk {
+#     datastore_id = "local-lvm"
+#     file_id      = proxmox_virtual_environment_download_file.talos_image_gl.id
+#     interface    = "scsi0"
+#     size         = 25
+#   }
 
-  network_device {
-    bridge = "vmbr0"
-  }
+#   network_device {
+#     bridge = "vmbr0"
+#   }
 
-  lifecycle {
-    ignore_changes = [
-      started
-    ]
-  }
-}
+#   lifecycle {
+#     ignore_changes = [
+#       started
+#     ]
+#   }
+# }
 
 resource "proxmox_virtual_environment_vm" "talos_worker_2" {
   name      = "talos-worker-2"
   node_name = "gl"
-  started   = true
-
-  agent {
-    enabled = true
-  }
-
-  cpu {
-    cores = 2
-    type  = "x86-64-v2-AES"
-  }
-
-  memory {
-    dedicated = 4096
-  }
-
-  disk {
-    datastore_id = "local-lvm"
-    file_id      = proxmox_virtual_environment_download_file.talos_image_gl.id
-    interface    = "scsi0"
-    size         = 25
-  }
-
-  network_device {
-    bridge = "vmbr0"
-  }
-
-  lifecycle {
-    ignore_changes = [
-      started
-    ]
-  }
-}
-
-resource "proxmox_virtual_environment_vm" "talos_control_plane_3" {
-  name      = "talos-control-plane-3"
-  node_name = "hp"
-  started   = true
-
-  agent {
-    enabled = true
-  }
-
-  cpu {
-    cores = 2
-    type  = "x86-64-v2-AES"
-  }
-
-  memory {
-    dedicated = 4096
-  }
-
-  disk {
-    datastore_id = "local-lvm"
-    file_id      = proxmox_virtual_environment_download_file.talos_image.id
-    interface    = "scsi0"
-    size         = 25
-  }
-
-  network_device {
-    bridge = "vmbr0"
-  }
-
-  lifecycle {
-    ignore_changes = [
-      started
-    ]
-  }
-}
-
-
-resource "proxmox_virtual_environment_vm" "talos_worker_3" {
-  name      = "talos-worker-3"
-  node_name = "hoang1"
   started   = true
 
   agent {
@@ -291,12 +218,12 @@ resource "proxmox_virtual_environment_vm" "talos_worker_3" {
   }
 
   memory {
-    dedicated = 8192
+    dedicated = 7168
   }
 
   disk {
     datastore_id = "local-lvm"
-    file_id      = proxmox_virtual_environment_download_file.talos_image_hoang1.id
+    file_id      = proxmox_virtual_environment_download_file.talos_image_gl.id
     interface    = "scsi0"
     size         = 25
   }
@@ -311,6 +238,79 @@ resource "proxmox_virtual_environment_vm" "talos_worker_3" {
     ]
   }
 }
+
+# resource "proxmox_virtual_environment_vm" "talos_control_plane_3" {
+#   name      = "talos-control-plane-3"
+#   node_name = "hp"
+#   started   = true
+
+#   agent {
+#     enabled = true
+#   }
+
+#   cpu {
+#     cores = 2
+#     type  = "x86-64-v2-AES"
+#   }
+
+#   memory {
+#     dedicated = 4096
+#   }
+
+#   disk {
+#     datastore_id = "local-lvm"
+#     file_id      = proxmox_virtual_environment_download_file.talos_image.id
+#     interface    = "scsi0"
+#     size         = 25
+#   }
+
+#   network_device {
+#     bridge = "vmbr0"
+#   }
+
+#   lifecycle {
+#     ignore_changes = [
+#       started
+#     ]
+#   }
+# }
+
+
+# resource "proxmox_virtual_environment_vm" "talos_worker_3" {
+#   name      = "talos-worker-3"
+#   node_name = "hoang1"
+#   started   = true
+
+#   agent {
+#     enabled = true
+#   }
+
+#   cpu {
+#     cores = 4
+#     type  = "x86-64-v2-AES"
+#   }
+
+#   memory {
+#     dedicated = 8192
+#   }
+
+#   disk {
+#     datastore_id = "local-lvm"
+#     file_id      = proxmox_virtual_environment_download_file.talos_image_hoang1.id
+#     interface    = "scsi0"
+#     size         = 25
+#   }
+
+#   network_device {
+#     bridge = "vmbr0"
+#   }
+
+#   lifecycle {
+#     ignore_changes = [
+#       started
+#     ]
+#   }
+# }
 
 resource "proxmox_virtual_environment_vm" "talos_worker_4" {
   name      = "talos-worker-4"
